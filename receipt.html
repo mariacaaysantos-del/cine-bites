@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBites Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div style="padding:20px;">
+        <h2>Your Receipt</h2>
+        <div id="receipt"></div>
+
+        <button onclick="downloadReceipt()">Download Receipt</button>
+        <button onclick="window.location.href='index.html'">Back to Menu</button>
+    </div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cinebites-cart")) || [];
+
+let receiptText = "=== CINEBITES RECEIPT ===\n\n";
+let total = 0;
+
+cart.forEach(item => {
+    receiptText += `${item.name} x${item.quantity} — ₱${(item.price * item.quantity).toFixed(2)}\n`;
+    total += item.price * item.quantity;
+});
+
+receiptText += `\nTotal: ₱${total.toFixed(2)}\n`;
+receiptText += `\nThank you for ordering!`;
+
+document.getElementById("receipt").innerText = receiptText;
+
+// Download Receipt
+function downloadReceipt() {
+    const blob = new Blob([receiptText], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "CineBites_Receipt.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>

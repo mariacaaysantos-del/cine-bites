@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBites - Movie Snacks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>CineBites</h1>
+        <p>Reserve your snacks now — pick them up at the theater!</p>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>Movie Snacks</h2>
+
+            <!-- Popcorn -->
+            <div class="menu-item">
+                <img src="diraw.webp" alt="Popcorn">
+                <div class="item-info">
+                    <h3>Popcorn</h3>
+                    <p class="price">₱100.00</p>
+
+                    <div class="menu-qty-controls">
+                        <button onclick="menuQty('popcorn', -1)">-</button>
+                        <span id="qty-popcorn">0</span>
+                        <button onclick="menuQty('popcorn', 1)">+</button>
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="addToCartFromMenu('Popcorn', 100, 'popcorn')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Water -->
+            <div class="menu-item">
+                <img src="water.webp" alt="Water">
+                <div class="item-info">
+                    <h3>Water</h3>
+                    <p class="price">₱25.00</p>
+                    <div class="menu-qty-controls">
+                        <button onclick="menuQty('water', -1)">-</button>
+                        <span id="qty-water">0</span>
+                        <button onclick="menuQty('water', 1)">+</button>
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="addToCartFromMenu('Water', 25, 'water')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Coke -->
+            <div class="menu-item">
+                <img src="kote.webp" alt="Coke">
+                <div class="item-info">
+                    <h3>Coke</h3>
+                    <p class="price">₱50.00</p>
+
+                    <div class="menu-qty-controls">
+                        <button onclick="menuQty('coke', -1)">-</button>
+                        <span id="qty-coke">0</span>
+                        <button onclick="menuQty('coke', 1)">+</button>
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="addToCartFromMenu('Coke', 50, 'coke')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Coffee -->
+            <div class="menu-item">
+                <img src="kape.jpg" alt="Coffee">
+                <div class="item-info">
+                    <h3>Coffee</h3>
+                    <p class="price">₱60.00</p>
+
+                    <div class="menu-qty-controls">
+                        <button onclick="menuQty('coffee', -1)">-</button>
+                        <span id="qty-coffee">0</span>
+                        <button onclick="menuQty('coffee', 1)">+</button>
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="addToCartFromMenu('Coffee', 60, 'coffee')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Sandwich -->
+            <div class="menu-item">
+                <img src="sanwitch.jpg" alt="Sandwich">
+                <div class="item-info">
+                    <h3>Sandwich</h3>
+                    <p class="price">₱50.00</p>
+
+                    <div class="menu-qty-controls">
+                        <button onclick="menuQty('sandwich', -1)">-</button>
+                        <span id="qty-sandwich">0</span>
+                        <button onclick="menuQty('sandwich', 1)">+</button>
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="addToCartFromMenu('Sandwich', 50, 'sandwich')">Add to Cart</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Cart Toggle Button -->
+    <button id="cart-toggle" onclick="toggleCart()">
+        Cart <span id="cart-count">0</span>
+    </button>
+
+    <!-- Cart Section -->
+    <div id="cart-section">
+        <button id="close-cart" onclick="toggleCart()">&times;</button>
+        <h3>Your Cart</h3>
+
+        <div id="cart-items"></div>
+
+        <div id="cart-total">Total: ₱0.00</div>
+        <button id="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
